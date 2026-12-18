@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the admin experience in TanStack routes and shared ERP modules; this project is independent of the published reference site.
+- Store real ERP data in Lovable Cloud and enforce the admin role in RLS and transactional order functions; client demo fixtures are non-persistent and explicitly labeled.
+- Reserve stock atomically when creating orders and restore it once on cancellation; never calculate authoritative prices or grant roles in the browser.

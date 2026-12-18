@@ -1,0 +1,1 @@
+CREATE FUNCTION public.low_stock_products() RETURNS SETOF public.products LANGUAGE sql STABLE SECURITY INVOKER SET search_path=public AS $$ SELECT * FROM public.products WHERE stock<=min_stock $$; REVOKE EXECUTE ON FUNCTION public.low_stock_products() FROM PUBLIC,anon; GRANT EXECUTE ON FUNCTION public.low_stock_products() TO authenticated;
