@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Choice, PageHeading, ProductImage, Empty } from "./shared";
+import { ScanButton } from "./scanner";
 import { useErp } from "./provider";
 import { money, type Product } from "@/lib/erp-data";
 import {
@@ -277,6 +278,19 @@ function Register({ session }: { session: CashSession }) {
     });
   }
 
+  /** Busca por código exacto (lector USB o cámara) y lo agrega al carrito. */
+  function addByCode(raw: string) {
+    const code = raw.trim().toLowerCase();
+    if (!code) return false;
+    const product = demo.products.find((p) => p.sku.toLowerCase() === code);
+    if (!product) {
+      toast.error(`No hay ningún producto con el código ${raw.trim()}.`);
+      return false;
+    }
+    add(product);
+    return true;
+  }
+
   function change_qty(id: string, delta: number) {
     setCart((prev) =>
       prev
@@ -338,8 +352,24 @@ function Register({ session }: { session: CashSession }) {
                 placeholder="Buscar producto o código…"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  // Los lectores USB escriben el código y pulsan Enter.
+                  if (
+                    e.key === "Enter" &&
+                    demo.products.some((p) => p.sku.toLowerCase() === q.trim().toLowerCase())
+                  ) {
+                    addByCode(q);
+                    setQ("");
+                  }
+                }}
               />
             </div>
+            <ScanButton
+              label="Escanear"
+              onScan={(code) => {
+                if (addByCode(code)) toast.success("Producto agregado a la venta.");
+              }}
+            />
             <span className="result-count">{products.length} productos</span>
           </div>
           <div className="pos-products">
