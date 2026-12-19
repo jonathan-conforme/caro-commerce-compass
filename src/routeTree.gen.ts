@@ -15,6 +15,7 @@ import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as GastosRouteImport } from './routes/gastos'
 import { Route as NominaRouteImport } from './routes/nomina'
 import { Route as PedidosRouteImport } from './routes/pedidos'
+import { Route as PosRouteImport } from './routes/pos'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as ReportesRouteImport } from './routes/reportes'
 import { Route as SucursalesRouteImport } from './routes/sucursales'
@@ -50,6 +51,11 @@ const PedidosRoute = PedidosRouteImport.update({
   path: '/pedidos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosRoute = PosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductosRoute = ProductosRouteImport.update({
   id: '/productos',
   path: '/productos',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/gastos': typeof GastosRoute
   '/nomina': typeof NominaRoute
   '/pedidos': typeof PedidosRoute
+  '/pos': typeof PosRoute
   '/productos': typeof ProductosRoute
   '/reportes': typeof ReportesRoute
   '/sucursales': typeof SucursalesRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/gastos': typeof GastosRoute
   '/nomina': typeof NominaRoute
   '/pedidos': typeof PedidosRoute
+  '/pos': typeof PosRoute
   '/productos': typeof ProductosRoute
   '/reportes': typeof ReportesRoute
   '/sucursales': typeof SucursalesRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/gastos': typeof GastosRoute
   '/nomina': typeof NominaRoute
   '/pedidos': typeof PedidosRoute
+  '/pos': typeof PosRoute
   '/productos': typeof ProductosRoute
   '/reportes': typeof ReportesRoute
   '/sucursales': typeof SucursalesRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/gastos'
     | '/nomina'
     | '/pedidos'
+    | '/pos'
     | '/productos'
     | '/reportes'
     | '/sucursales'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/gastos'
     | '/nomina'
     | '/pedidos'
+    | '/pos'
     | '/productos'
     | '/reportes'
     | '/sucursales'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/gastos'
     | '/nomina'
     | '/pedidos'
+    | '/pos'
     | '/productos'
     | '/reportes'
     | '/sucursales'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   GastosRoute: typeof GastosRoute
   NominaRoute: typeof NominaRoute
   PedidosRoute: typeof PedidosRoute
+  PosRoute: typeof PosRoute
   ProductosRoute: typeof ProductosRoute
   ReportesRoute: typeof ReportesRoute
   SucursalesRoute: typeof SucursalesRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PedidosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pos': {
+      id: '/pos'
+      path: '/pos'
+      fullPath: '/pos'
+      preLoaderRoute: typeof PosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/productos': {
       id: '/productos'
       path: '/productos'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   GastosRoute: GastosRoute,
   NominaRoute: NominaRoute,
   PedidosRoute: PedidosRoute,
+  PosRoute: PosRoute,
   ProductosRoute: ProductosRoute,
   ReportesRoute: ReportesRoute,
   SucursalesRoute: SucursalesRoute,

@@ -15,6 +15,7 @@ import {
 import { useErp } from "./provider";
 import { demoData } from "@/lib/erp-data";
 import { resetDemoStores } from "@/lib/demo-store";
+import { cashStore } from "@/lib/pos-store";
 
 export function RestoreDemo() {
   const [open, setOpen] = useState(false);
@@ -25,6 +26,7 @@ export function RestoreDemo() {
     // Primero los datos compartidos y luego los stores: así el gasto de nómina se vuelve a sincronizar.
     setDemo(demoData);
     resetDemoStores();
+    cashStore.reset();
     void qc.invalidateQueries();
     toast.success("Datos de demostración restaurados.");
   }
